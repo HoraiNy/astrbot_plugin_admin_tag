@@ -1,5 +1,11 @@
 name: astrbot_plugin_admin_tag
-desc: 自动读取AstrBot后台管理员ID列表，向大模型注入跨平台系统管理员身份鉴权标记
+display_name: 系统管理员身份鉴权注入
+short_desc: 自动读取后台管理员ID并向大模型注入跨平台身份鉴权标记
+desc: 自动读取AstrBot后台管理员ID列表，向大模型注入跨平台系统管理员身份鉴权标记，支持防高仿昵称冒充与群管理身份区分。
 version: 1.1.0
 author: 蓬莱
-repo: https://github.com/HoraiNy/astrbot_plugin_admin_tag.git
+repo: https://github.com/HoraiNy/astrbot_plugin_admin_tag
+tags:
+  - 工具
+  - 鉴权
+  - 提示词
