@@ -15,7 +15,7 @@ except ImportError:
     "astrbot_plugin_admin_tag",
     "蓬莱",
     "自动读取AstrBot后台管理员ID列表，并向大模型注入跨平台系统管理员鉴权标记",
-    "1.4.0",
+    "1.4.1",
 )
 class AdminTagPlugin(Star):
     def __init__(self, context: Context, config: AstrBotConfig):
@@ -94,7 +94,10 @@ class AdminTagPlugin(Star):
 
         if not force_xml and TextPart is not None and isinstance(extra_parts, list):
             if not any(getattr(part, "text", None) == clean_tag for part in extra_parts):
-                extra_parts.append(TextPart(text=clean_tag))
+                part = TextPart(text=clean_tag)
+                if hasattr(part, "mark_as_temp"):
+                    part = part.mark_as_temp()
+                extra_parts.append(part)
         else:
             safe_prompt = html.escape(req.prompt or "", quote=False)
             req.prompt = (
